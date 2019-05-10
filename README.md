@@ -1,2 +1,3 @@
-# localize-wordpress-plugin
-Localize wordpress plugin
+# Localize Wordpress Plugin
+
+https://wordpress.org/plugins/localizejs/
