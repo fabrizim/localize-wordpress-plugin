@@ -4,7 +4,7 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Kirk Bobash for Localize
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author URI: https://localizejs.com
  */
 
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Plugin setup
  *
- * Version 1.0.1
+ * Version 1.0.2
 */
 
 //Init Function
