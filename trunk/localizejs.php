@@ -3,8 +3,8 @@
  * Plugin Name: Localize Integration
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
- * Author: Kirk Bobash for Localize
- * Version: 1.0.2
+ * Author: Kirk Bobash and Payoda for Localize
+ * Version: 1.1.0
  * Author URI: https://localizejs.com
  */
 
@@ -51,12 +51,22 @@ function init_function() {
 	add_action( 'admin_init', 'my_plugin_settings' );
 };
 
+function localize_settings_validate($input) {
+
+        $message = __('Your settings are saved.');
+        $type = 'updated';
+	add_settings_error('localize_option_notice', 'localize_option_notice', $message, $type);
+	return $input;
+	
+}
+
 // SET LOCALIZE SCRIPT
 function add_localizejs_script() {
     wp_deregister_script( 'localize' );
     wp_deregister_script( 'localizeFallback' );
 
 		$project_key = get_option( 'project_key' );
+                $localizejs_settings_url_options = get_option( 'localizejs_settings_url_options' );
 
 		wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
 		wp_register_script('localizeFallback', plugins_url('/localizejs.js',__FILE__) , false, null, false);
@@ -65,6 +75,18 @@ function add_localizejs_script() {
     wp_enqueue_script( 'localizeFallback' );
 
 		wp_localize_script( 'localizeFallback', 'PROJECT_KEY', $project_key);
+    wp_localize_script( 'localizeFallback', 'URL_OPTIONS', $localizejs_settings_url_options);
+
+    
+    if($localizejs_settings_url_options>0&&$localizejs_settings_url_options<=2) {
+        init_languages();
+        wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', (!empty($_SESSION['available_languages']))?$_SESSION['available_languages']:[]);
+        wp_localize_script( 'localizeFallback', 'DEFAULT_LANGUAGE', (!empty($_SESSION['default_language']))?$_SESSION['default_language']:NULL);
+    } else {
+        wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', []);
+        wp_localize_script( 'localizeFallback', 'DEFAULT_LANGUAGE', NULL);
+
+    }
 
 }
 
@@ -75,33 +97,153 @@ function my_plugin_menu() {
 
 // SET PROJECT KEY
 function my_plugin_settings() {
-	register_setting( 'my-plugin-settings-group', 'project_key' );
+	register_setting( 'my-plugin-settings-group', 'project_key' ,'localize_settings_validate');
+        register_setting( 'my-plugin-settings-group', 'localizejs_settings_url_options');
 }
 
 // SETTINGS PAGE SETUP
 function my_plugin_settings_page() {
 		?>
+        <?php settings_errors(); ?>
 	<div class="wrap">
-		<h2>Localize Project Details</h2>
+		<h2>Localize Integration Settings</h2>
+        <p>Translate your WordPress site into multiple languages in minutes.</p>
+        <p>To use this plugin, login to your <a target="_blank" href="https://localizejs.com/project">Localize Dashboard</a> to get your project key.</p>
+        <p>Don't have an account? <a target="_blank" href="https://localizejs.com/signup">Signup for a 14 Day Free Trial</a></p>
 
-		<p> Login to your <a target="_blank" href="https://localizejs.com/">Localize</a> Dashboard to get your project key</p>
 		<form method="post" action="options.php">
 		    <?php settings_fields( 'my-plugin-settings-group' ); ?>
 		    <?php do_settings_sections( 'my-plugin-settings-group' ); ?>
 		    <table class="form-table">
 		        <tr valign="top">
-		        <th scope="row">Project Key</th>
-		        <td><input type="text" name="project_key" value="<?php echo esc_attr( get_option('project_key') ); ?>" /></td>
+		          <th scope="row">Project Key</th>
+		          <td><input type="text" name="project_key" placeholder="Enter Project Key" value="<?php echo esc_attr( get_option('project_key') ); ?>" /></td>
 		        </tr>
+                <tr valign="top">
+                    <th scope="row">Select SEO Options</th>
+                    <td>
+                        <?php $url_options = esc_attr( get_option('localizejs_settings_url_options') ); ?>
+                        <p><label for="options_none"><input type="radio" <?php echo ($url_options==0)?'checked="checked"':"" ?> id="options_none" name="localizejs_settings_url_options" value="0" class="defaultState">Disabled - Add Localize to your site.</label></p>
+                        <p><label for="options_subdirectory"><input type="radio" <?php echo ($url_options==1)?'checked="checked"':"" ?> id="options_subdirectory" name="localizejs_settings_url_options" value="1" class="defaultState">Subdirectory - Add Localize to your site using language-specific subdirectories (e.g. https://example.com/es/).</label></p>
+<!-- KGB: Temporarily comment out the subdomains option since it's not yet fully functioning.
+                        <p><label for="options_subdomain"><input type="radio" <?php echo ($url_options==2)?'checked="checked"':"" ?> id="options_subdomain" name="localizejs_settings_url_options" value="2" class="defaultState">Subdomain </label></p>
+-->
+                    </td>
+		        </tr>
+                <tr>
+                    <td></td>
+                </tr>
 		    </table>
 		    <?php submit_button(); ?>
 		</form>
 
 		<a target="_blank" href="http://wordpress.org/support/view/plugin-reviews/localizejs?rate=5#postform">
-			<?php _e( 'Love Localize? Help spread the word by rating us 5★ on WordPress.org', 'localizejs' ); ?>
+			<?php _e( 'Love Localize? Help spread the word by rating us 5??? on WordPress.org', 'localizejs' ); ?>
 		</a>
 	</div>
 			<?php
+}
+
+if(!function_exists('curl_init')) {
+    if(function_exists('http_response_code'))
+        http_response_code(500);
+
+    echo 'PHP Curl library is required';
+    exit;
+}
+
+function getAvailableLang() {
+    
+    $project_key = get_option( 'project_key' );
+    
+    $ch = curl_init("https://global.localizecdn.com/api/lib/".$project_key."/t?v=000&requestor=wp");  
+ 
+    curl_setopt( $ch, CURLOPT_HTTPHEADER, array('Content-Type:application/json'));
+    curl_setopt($ch,CURLOPT_RETURNTRANSFER,true);
+    $output=curl_exec($ch);
+ 
+    curl_close($ch);
+    $outputObj = json_decode($output);
+    return $outputObj;
+        
+}
+
+function init_session(){
+    session_start();
+}
+
+function init_languages(){
+    if(!isset($_SESSION['available_languages'])) {
+        //call to get the Languages through the API
+        $resultObj = getAvailableLang();
+        $_SESSION['available_languages'] = $resultObj->el;
+        $_SESSION['default_language'] = $resultObj->d;
+    }
+}
+
+function replace_siteurl($url) {
+    
+    $url_collection = $_SESSION['available_languages'];
+    
+    $url_array = explode('/', $_SERVER['REQUEST_URI']);
+    
+    $request_lang = $url_array[1];
+    
+    if(in_array($request_lang, $url_collection)&&($request_lang!=$_SESSION['default_language'])) {
+        
+        return $url."/".$request_lang;
+        
+    } else {
+        
+            return $url;
+        
+    }
+}
+
+function replace_siteurl_subdomain($url) {
+    
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
+    $domainName = $_SERVER['HTTP_HOST'];
+    
+    $url_collection = $_SESSION['available_languages'];
+    
+    $domainArr = explode('.', $domainName);
+
+    if (in_array($domainArr[0], $url_collection)) {
+        
+        if($domainArr[0]==$_SESSION['default_language']) {
+            $domainName = implode(".",array_shift($domainArr));
+            return $protocol.$domainName;
+        } else {
+            return  $protocol.$domainName;
+        }
+        
+    }
+    return  $protocol.$domainName;
+    
+}
+
+function localizejs_get_settings()  {
+    
+    $url_options = get_option( 'localizejs_settings_url_options' );
+    if($url_options==0) {
+        unset($_SESSION['available_languages']);
+        unset($_SESSION['default_language']);
+    }
+    else if($url_options==1) {
+        init_languages();
+        add_filter('option_home', 'replace_siteurl');
+    }
+    else if($url_options==2) {
+        init_languages();
+        add_filter('option_home', 'replace_siteurl_subdomain');
+        
+    }
 
 }
+
+add_action('init','init_session',1);
+add_action('init','localizejs_get_settings',1);
+
+
 

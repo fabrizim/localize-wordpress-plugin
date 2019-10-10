@@ -4,7 +4,7 @@ Tags: localize, localize.js, localizejs, translate, translations, localise, loca
 Requires at least: 3.0
 Tested up to: 5.2
 Requires PHP: 5.2.4 
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,8 @@ Translate your WordPress site into multiple languages in minutes.
 1) Go to Localize to setup an account [Signup for a 14 Day Free Trial](https://localizejs.com/signup)
 2) Grab your Localize Project Key from the [projects](https://localizejs.com/project) page
 3) Find the "Localize" plugin settings on the bottom left of your WordPress admin dashboard
-4) Add your Project Key and save.
+4) Add your Project Key and save
+5) Optionally select your SEO preference
 
 == Description ==
 Translate your WordPress site into multiple languages in minutes.
@@ -22,10 +23,11 @@ Translate your WordPress site into multiple languages in minutes.
 * Easily translate your site, no coding required
 * Reach a global audience, faster
 * Unlimited languages, unlimited collaborators, unlimited phrases
-* Auto-detect the browser locale and translate the page.
-* Automatically identify new strings when page content changes.
+* Auto-detect the browser locale and translate the page
+* Automatically identify new strings when page content changes
 * Seamlessly order professional human translations
 * Translation analytics
+* Use advanced SEO techniques, allowing users to search in their own language
 
 == Installation ==
 
@@ -69,9 +71,12 @@ Any updates made to the library itself will be automatically reflected in the pl
 
 1. Localize Wordpress Settings Dashboard
 
-![Localize Dashboard](https://global.localizecdn.com/0-images/localizejs-wp.png)
+![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+
+= 1.1.0 =
+* Added the option to use a different subdirectory for each language, to improve SEO.
 
 = 1.0.2 =
 * Fixed typo in settings function name
