@@ -2,9 +2,9 @@
 Contributors: kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
 Requires at least: 3.0
-Tested up to: 5.2
+Tested up to: 5.3
 Requires PHP: 5.2.4 
-Stable tag: 1.1.0
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,11 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+
+= 1.1.3 =
+* Added the option to use a different subdomain for each language, to improve SEO.
+* Fixed a problem with permalinks not working when using the subdirectories option.
+* Fixed a problem with subdirectories - the querystring parameters were being lost, causing problems with UTM parameters.
 
 = 1.1.0 =
 * Added the option to use a different subdirectory for each language, to improve SEO.
