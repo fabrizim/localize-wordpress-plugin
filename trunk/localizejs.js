@@ -19,6 +19,7 @@ function urlFilter(url) {
 if(URL_OPTIONS=='1') {
     
     var pathArr = window.location.pathname.split('/');
+    var search = window.location.search;
     var lang = pathArr[1];
 
     if(AVAILABLE_LANGUAGES.includes(lang)) {
@@ -26,6 +27,7 @@ if(URL_OPTIONS=='1') {
     }
 
     var finalPath = pathArr.join('/');
+	finalPath = finalPath + search;
 
 } else if(URL_OPTIONS=='2') {
     
