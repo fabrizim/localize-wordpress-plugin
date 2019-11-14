@@ -4,7 +4,7 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Kirk Bobash and Payoda for Localize
- * Version: 1.1.0
+ * Version: 1.1.3
  * Author URI: https://localizejs.com
  */
 
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Plugin setup
  *
- * Version 1.0.2
+ * Version 1.1.3
 */
 
 //Init Function
@@ -68,6 +68,8 @@ function add_localizejs_script() {
 		$project_key = get_option( 'project_key' );
                 $localizejs_settings_url_options = get_option( 'localizejs_settings_url_options' );
 
+                $permalink_plain = (get_option( 'permalink_structure')=="")?true:false;
+
 		wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
 		wp_register_script('localizeFallback', plugins_url('/localizejs.js',__FILE__) , false, null, false);
 
@@ -82,6 +84,8 @@ function add_localizejs_script() {
         init_languages();
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', (!empty($_SESSION['available_languages']))?$_SESSION['available_languages']:[]);
         wp_localize_script( 'localizeFallback', 'DEFAULT_LANGUAGE', (!empty($_SESSION['default_language']))?$_SESSION['default_language']:NULL);
+        wp_localize_script( 'localizeFallback', 'localize_conf', array('permalink_plain'=>get_permalink_plain_set()));
+        
     } else {
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', []);
         wp_localize_script( 'localizeFallback', 'DEFAULT_LANGUAGE', NULL);
@@ -107,8 +111,9 @@ function my_plugin_settings_page() {
         <?php settings_errors(); ?>
 	<div class="wrap">
 		<h2>Localize Integration Settings</h2>
+
         <p>Translate your WordPress site into multiple languages in minutes.</p>
-        <p>To use this plugin, login to your <a target="_blank" href="https://localizejs.com/project">Localize Dashboard</a> to get your project key.</p>
+        <p>To use this plugin, login to your <a target="_blank" href="https://localizejs.com/project">Localize Dashboard</a> to get your Project Key.</p>
         <p>Don't have an account? <a target="_blank" href="https://localizejs.com/signup">Signup for a 14 Day Free Trial</a></p>
 
 		<form method="post" action="options.php">
@@ -116,29 +121,24 @@ function my_plugin_settings_page() {
 		    <?php do_settings_sections( 'my-plugin-settings-group' ); ?>
 		    <table class="form-table">
 		        <tr valign="top">
-		          <th scope="row">Project Key</th>
-		          <td><input type="text" name="project_key" placeholder="Enter Project Key" value="<?php echo esc_attr( get_option('project_key') ); ?>" /></td>
+		        <th scope="row">Project Key</th>
+		        <td><input type="text" name="project_key" placeholder="Enter Project Key" value="<?php echo esc_attr( get_option('project_key') ); ?>" /></td>
 		        </tr>
-                <tr valign="top">
-                    <th scope="row">Select SEO Options</th>
-                    <td>
-                        <?php $url_options = esc_attr( get_option('localizejs_settings_url_options') ); ?>
-                        <p><label for="options_none"><input type="radio" <?php echo ($url_options==0)?'checked="checked"':"" ?> id="options_none" name="localizejs_settings_url_options" value="0" class="defaultState">Disabled - Add Localize to your site.</label></p>
-                        <p><label for="options_subdirectory"><input type="radio" <?php echo ($url_options==1)?'checked="checked"':"" ?> id="options_subdirectory" name="localizejs_settings_url_options" value="1" class="defaultState">Subdirectory - Add Localize to your site using language-specific subdirectories (e.g. https://example.com/es/).</label></p>
-<!-- KGB: Temporarily comment out the subdomains option since it's not yet fully functioning.
-                        <p><label for="options_subdomain"><input type="radio" <?php echo ($url_options==2)?'checked="checked"':"" ?> id="options_subdomain" name="localizejs_settings_url_options" value="2" class="defaultState">Subdomain </label></p>
--->
-                    </td>
+                        <tr valign="top">
+                            <th scope="row">Select SEO Options </th>
+                            <td>
+                                <?php $url_options = esc_attr( get_option('localizejs_settings_url_options') ); ?>
+                                <p><label for="options_none"><input type="radio" <?php echo ($url_options==0)?'checked="checked"':"" ?> id="options_none" name="localizejs_settings_url_options" value="0" class="defaultState">Disabled - Add Localize to your site.</label></p>
+                                <p><label for="options_subdirectory"><input type="radio" <?php echo ($url_options==1)?'checked="checked"':"" ?> id="options_subdirectory" name="localizejs_settings_url_options" value="1" class="defaultState">Subdirectory - Add Localize to your site using language-specific subdirectories (e.g. https://example.com/es/).</label></p>
+                                <p><label for="options_subdomain"><input type="radio" <?php echo ($url_options==2)?'checked="checked"':"" ?> id="options_subdomain" name="localizejs_settings_url_options" value="2" class="defaultState">Subdomain - Add Localize to your site using language-specific subdomains (e.g. https://es.example.com/).</label></p>
+                            </td>
 		        </tr>
-                <tr>
-                    <td></td>
-                </tr>
 		    </table>
 		    <?php submit_button(); ?>
 		</form>
 
 		<a target="_blank" href="http://wordpress.org/support/view/plugin-reviews/localizejs?rate=5#postform">
-			<?php _e( 'Love Localize? Help spread the word by rating us 5??? on WordPress.org', 'localizejs' ); ?>
+			<?php _e( 'Love Localize? Help spread the word by rating us 5* on WordPress.org', 'localizejs' ); ?>
 		</a>
 	</div>
 			<?php
@@ -223,6 +223,215 @@ function replace_siteurl_subdomain($url) {
     
 }
 
+function get_permalink_plain_set() {
+    $ps = (get_option( 'permalink_structure')=="")?true:false;
+    return $ps;
+}
+
+function wp_append_query_string( $url, $id ) {
+    
+    $url_collection = $_SESSION['available_languages'];
+    $request_lang = $_GET['lang'];
+    
+    if(isset($request_lang)&&$request_lang!=$_SESSION['default_language']&&in_array($request_lang, $url_collection)) {
+        $set_lang = $_GET['lang'];
+        $url = add_query_arg( 'lang', $set_lang , $url );
+        return $url;
+    } 
+    return $url;
+}
+
+
+function unparse_url( $parsed_url , $ommit = array( ) )
+{
+    
+    $url           = '';
+    
+    $p             = array();
+    
+    $p['scheme']   = isset( $parsed_url['scheme'] ) ? $parsed_url['scheme'] . '://' : ''; 
+    
+    $p['host']     = isset( $parsed_url['host'] ) ? $parsed_url['host'] : ''; 
+    
+    $p['port']     = isset( $parsed_url['port'] ) ? ':' . $parsed_url['port'] : ''; 
+    
+    $p['user']     = isset( $parsed_url['user'] ) ? $parsed_url['user'] : ''; 
+    
+    $p['pass']     = isset( $parsed_url['pass'] ) ? ':' . $parsed_url['pass']  : ''; 
+    
+    $p['pass']     = ( $p['user'] || $p['pass'] ) ? $p['pass']."@" : ''; 
+    
+    $p['path']     = isset( $parsed_url['path'] ) ? $parsed_url['path'] : ''; 
+    
+    $p['query']    = isset( $parsed_url['query'] ) ? '?' . $parsed_url['query'] : ''; 
+    
+    $p['fragment'] = isset( $parsed_url['fragment'] ) ? '#' . $parsed_url['fragment'] : '';
+    
+    if ( $ommit )
+    {
+        foreach ( $ommit as $key )
+        {
+            if ( isset( $p[ $key ] ) )
+            {
+                $p[ $key ] = '';	
+            }
+        }
+    }
+      
+    return $p['scheme'].$p['user'].$p['pass'].$p['host'].$p['port'].$p['path'].$p['query'].$p['fragment']; 
+}
+
+function get_language_from_browser_url() {
+    $url_collection = $_SESSION['available_languages'];
+    
+    
+    if(get_permalink_plain_set()){
+        $request_lang = $_GET['lang'];
+    } else {
+    
+        $url_array = explode('/', $_SERVER['REQUEST_URI']);
+
+        $request_lang = $url_array[1];
+    }
+
+    if(in_array($request_lang, $url_collection)&&($request_lang!=$_SESSION['default_language'])) {
+        return $request_lang;
+
+    } else {
+        return "";
+
+    }
+}
+
+function check_query_string_exists($url_query_str) {
+    $url_query_str_arr = explode("=",$url_query_str);
+    if(count($url_query_str_arr)>0) {
+        if($url_query_str_arr[0]=="lang") {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
+
+function query_string_update_lang($url_query) {
+    
+    $url_query_arr = explode("&",html_entity_decode($url_query));
+
+    if(strpos($url_query, "lang=") !== false){
+
+        $final_query_string = array();
+        foreach($url_query_arr as &$url_query_str) {
+
+            if(check_query_string_exists($url_query_str)) {
+
+                $lang = get_language_from_browser_url();
+                if(!empty($lang)) {
+                    $final_query_string[] = "lang=".$lang;
+                }
+
+            } else {
+                
+                $final_query_string[] = $url_query_str;
+            }
+        }
+        print_r($final_query_string);
+
+    } else {
+        $final_query_string[] = get_language_from_browser_url();
+    }
+    return implode("&",$final_query_string);
+}
+
+
+function add_language_to_abs_url_path($components = array()) {
+
+    $url_str = $components['path'];
+    
+    if(!get_permalink_plain_set()) { 
+        
+        add_language_to_url_path($url_str);
+        
+    } else {
+
+        $url_query = $components['query'];
+
+        $query_str_resp = query_string_update_lang($url_query);
+        $components['query'] = $query_str_resp;
+    }
+    return unparse_url($components);
+    
+}
+
+
+function add_language_to_url_path($url_str) {
+    
+    if(!get_permalink_plain_set()) { 
+        if($url_str[0]=="/") {
+            $url = substr($url_str, 1);
+            $removedSlash=true;
+        }
+        $url_arr = explode("/",$url);   
+
+        if(count($url_arr)>0) {
+            $lng = $url_arr[0];
+
+            $request_lang = get_language_from_browser_url();
+
+            if(!empty($request_lang)) {
+                if($lng==$request_lang) {
+                    return $url_str;
+                } else {
+                    return (($removedSlash)?"/".$request_lang:"")."/".$url;
+                }
+
+            } else {
+                    return $url_str;
+
+            }
+        }
+    } 
+    return $url;
+    
+}
+
+function wp_append_query($string) {
+    
+    $regexp = "<a\s[^>]*href=(\"??)([^\" >]*?)\\1[^>]*>(.*)<\/a>";
+    preg_match_all("/$regexp/siU", $string, $matchArray);
+    
+    foreach(array_unique($matchArray[2]) as $match){
+        
+        $components = parse_url($match);
+        
+        //print_r($components);
+        
+        if (!empty($components['host']) ) {
+            //handle for absolute path
+            $retlink = add_language_to_abs_url_path($components);
+        } else {
+            //handle for relative path
+            $retlink = add_language_to_url_path($match);
+        }
+        
+        $string = str_replace($match, $retlink, $string); 
+        
+    }
+    return $string;
+}
+
+function wp_permalink_plain() {
+
+    add_filter( 'page_link', 'wp_append_query_string', 10, 2 );
+    add_filter( 'post_link', 'wp_append_query_string', 10, 2 );
+    add_filter( 'term_link','wp_append_query_string', 10, 2 );
+    add_filter( 'post_type_archive_link', 'wp_append_query_string', 10, 2 );
+    add_filter( 'day_link', 'wp_append_query_string', 10, 2 );
+    add_filter( 'month_link', 'wp_append_query_string', 10, 2 );
+    add_filter( 'year_link', 'wp_append_query_string', 10, 2 );
+    add_filter( 'home_url', 'wp_append_query_string', 10, 2  );
+}
+
 function localizejs_get_settings()  {
     
     $url_options = get_option( 'localizejs_settings_url_options' );
@@ -232,10 +441,19 @@ function localizejs_get_settings()  {
     }
     else if($url_options==1) {
         init_languages();
-        add_filter('option_home', 'replace_siteurl');
+        add_filter( 'the_content', wp_append_query, 10, 3 );
+        if(get_permalink_plain_set()) {
+            wp_permalink_plain();
+        } else {
+            add_filter('option_home', 'replace_siteurl');
+        }
     }
     else if($url_options==2) {
         init_languages();
+        add_filter( 'the_content', wp_append_query, 10, 3 );
+        if(get_permalink_plain_set()) {
+            wp_permalink_plain();
+        }
         add_filter('option_home', 'replace_siteurl_subdomain');
         
     }
