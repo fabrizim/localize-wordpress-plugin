@@ -2,17 +2,17 @@
 Contributors: kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
 Requires at least: 3.0
-Tested up to: 5.3
+Tested up to: 5.5.1
 Requires PHP: 5.2.4 
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Translate your WordPress site into multiple languages in minutes.
 
  == Instructions ==
-1) Go to Localize to setup an account [Signup for a 14 Day Free Trial](https://localizejs.com/signup)
-2) Grab your Localize Project Key from the [projects](https://localizejs.com/project) page
+1) Go to Localize to setup an account [Signup for a Free Trial](https://localizejs.com/signup)
+2) Grab your Localize Project Key from the [projects](https://app.localizejs.com/project) page
 3) Find the "Localize" plugin settings on the bottom left of your WordPress admin dashboard
 4) Add your Project Key and save
 5) Optionally select your SEO preference
@@ -54,7 +54,7 @@ The manual installation method involves downloading the plugin and uploading it 
 
 Our most up to date documentation can be found [here](https://help.localizejs.com/).
 
-Note that there are more settings that you can change in your Localize Project, on the [Project Settings page](https://localizejs.com/settings/project/profile).
+Note that there are more settings that you can change in your Localize Project, on the [Project Settings page](https://app.localizejs.com/settings/project/profile).
 
 == Upgrade Notice ==
 
@@ -74,6 +74,11 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+
+= 1.1.4 =
+* Fixed a bug so that anchor links now work when using subdirectories/subdomains.
+* Fixed a bug when determining the source language of the project (only affected specific websites)
+* Updated the plugin to remove any use of the PHP Session object, to eliminate possible performance problems. Cookies are used now instead.
 
 = 1.1.3 =
 * Added the option to use a different subdomain for each language, to improve SEO.

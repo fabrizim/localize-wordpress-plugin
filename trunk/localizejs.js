@@ -114,7 +114,7 @@ if(URL_OPTIONS=='1') {
 
 if(lang===""||(!AVAILABLE_LANGUAGES.includes(lang))) {
     
-    lang = DEFAULT_LANGUAGE;
+    lang = SOURCE_LANGUAGE;
 }
     
 Localize.setLanguage(lang);
@@ -125,7 +125,7 @@ Localize.on('setLanguage', function(data, event) {
     
         localStorage.setItem('loadedLang', data.to);
    
-            if(data.to!=DEFAULT_LANGUAGE) {
+            if(data.to!=SOURCE_LANGUAGE) {
 
                 if(localize_conf.permalink_plain=='1') {
 
@@ -138,7 +138,7 @@ Localize.on('setLanguage', function(data, event) {
                     
                 }
 
-            } else if(data.to===DEFAULT_LANGUAGE) {
+            } else if(data.to===SOURCE_LANGUAGE) {
 
             if(localize_conf.permalink_plain=='1') {
 
@@ -165,7 +165,7 @@ Localize.on('setLanguage', function(data, event) {
 
             if(AVAILABLE_LANGUAGES.includes(data.to)) {
                 
-                if(data.to == DEFAULT_LANGUAGE) {
+                if(data.to == SOURCE_LANGUAGE) {
                     if(localize_conf.permalink_plain=='1') {
                         window.location.href=location.protocol+"//"+hostNameFinal+getAllQueryParams();
                     } else {
