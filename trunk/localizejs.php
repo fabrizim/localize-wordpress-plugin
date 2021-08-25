@@ -4,13 +4,13 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Kirk Bobash and Payoda for Localize
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author URI: https://localizejs.com
  */
 
-/*  Copyright 2020 Localize (support@localizejs.com)
+/*  Copyright 2021 Localize (support@localizejs.com)
 
-		Original version: 2015 by Jonathan Wu
+        Original version: 2015 by Jonathan Wu
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License, version 2, as
@@ -35,7 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /**
  * Plugin setup
  *
- * Version 1.1.4
+ * Version 1.1.5
 */
 
 // Initialize Localize
@@ -43,18 +43,18 @@ add_action('init','init_function');
 
 
 function init_function() {
-	add_action( 'wp_enqueue_scripts', 'add_localizejs_script', 1);
-	add_action( 'admin_menu', 'my_plugin_menu');
-	add_action( 'admin_init', 'my_plugin_settings' );
+    add_action( 'wp_enqueue_scripts', 'add_localizejs_script', 1);
+    add_action( 'admin_menu', 'my_plugin_menu');
+    add_action( 'admin_init', 'my_plugin_settings' );
 };
 
 function localize_settings_validate($input) {
 
-        $message = __('Your settings are saved.');
-        $type = 'updated';
-	add_settings_error('localize_option_notice', 'localize_option_notice', $message, $type);
-	return $input;
-	
+    $message = __('Your settings are saved.');
+    $type = 'updated';
+    add_settings_error('localize_option_notice', 'localize_option_notice', $message, $type);
+    return $input;
+    
 }
 
 // SET LOCALIZE SCRIPT
@@ -62,65 +62,63 @@ function add_localizejs_script() {
     wp_deregister_script( 'localize' );
     wp_deregister_script( 'localizeFallback' );
 
-		$project_key = get_option( 'project_key' );
-                $localizejs_settings_url_options = get_option( 'localizejs_settings_url_options' );
+    $project_key = get_option( 'project_key' );
+    $localizejs_settings_url_options = get_option( 'localizejs_settings_url_options' );
 
-                $permalink_plain = (get_option( 'permalink_structure')=="")?true:false;
+    $permalink_plain = (get_option( 'permalink_structure')=="")?true:false;
 
-		wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
-		wp_register_script('localizeFallback', plugins_url('/localizejs.js',__FILE__) , false, null, false);
+    wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
+    wp_register_script('localizeFallback', plugins_url('/localizejs.js',__FILE__) , false, null, false);
 
     wp_enqueue_script( 'localize' );
     wp_enqueue_script( 'localizeFallback' );
 
-		wp_localize_script( 'localizeFallback', 'PROJECT_KEY', $project_key);
+    wp_localize_script( 'localizeFallback', 'PROJECT_KEY', $project_key);
     wp_localize_script( 'localizeFallback', 'URL_OPTIONS', $localizejs_settings_url_options);
 
     
     if ($localizejs_settings_url_options > 0 && $localizejs_settings_url_options <= 2) {
         init_languages();
-        wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', (defined('AVAILABLE_LANGUAGES')) ? AVAILABLE_LANGUAGES : []);
+        wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', (defined('AVAILABLE_LANGUAGES')) ? json_decode(AVAILABLE_LANGUAGES) : []);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', (defined('SOURCE_LANGUAGE')) ? SOURCE_LANGUAGE : NULL);
         wp_localize_script( 'localizeFallback', 'localize_conf', array('permalink_plain'=>get_permalink_plain_set()));
-        
     } else {
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', []);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', NULL);
-
     }
 
 }
 
 function my_plugin_menu() {
-	$icon_svg = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+Cjxzdmcgd2lkdGg9IjE2MHB4IiBoZWlnaHQ9IjE2MHB4IiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczpza2V0Y2g9Imh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaC9ucyI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDMuMy4zICgxMjA4MSkgLSBodHRwOi8vd3d3LmJvaGVtaWFuY29kaW5nLmNvbS9za2V0Y2ggLS0+CiAgICA8dGl0bGU+SWNvbjwvdGl0bGU+CiAgICA8ZGVzYz5DcmVhdGVkIHdpdGggU2tldGNoLjwvZGVzYz4KICAgIDxkZWZzPjwvZGVmcz4KICAgIDxnIGlkPSJMb2NhbGl6ZS1VSS1FbGVtZW50cyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc2tldGNoOnR5cGU9Ik1TUGFnZSI+CiAgICAgICAgPGcgaWQ9Ikljb24iIHNrZXRjaDp0eXBlPSJNU0FydGJvYXJkR3JvdXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2LjAwMDAwMCwgMTYuMDAwMDAwKSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSIjMjQ2Q0EwIj4KICAgICAgICAgICAgPHBhdGggZD0iTTY0LDEwMCBDODMuODgyMjUxLDEwMCAxMDAsODMuODgyMjUxIDEwMCw2NCBDMTAwLDQ0LjExNzc0OSA4My44ODIyNTEsMjggNjQsMjggQzQ0LjExNzc0OSwyOCAyOCw0NC4xMTc3NDkgMjgsNjQgQzI4LDgzLjg4MjI1MSA0NC4xMTc3NDksMTAwIDY0LDEwMCBaIE02NCwxMjAgQzk0LjkyNzk0NiwxMjAgMTIwLDk0LjkyNzk0NiAxMjAsNjQgQzEyMCwzMy4wNzIwNTQgOTQuOTI3OTQ2LDggNjQsOCBDMzMuMDcyMDU0LDggOCwzMy4wNzIwNTQgOCw2NCBDOCw5NC45Mjc5NDYgMzMuMDcyMDU0LDEyMCA2NCwxMjAgWiIgaWQ9Ik92YWwiIHNrZXRjaDp0eXBlPSJNU1NoYXBlR3JvdXAiPjwvcGF0aD4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==';
-	add_menu_page('Localize', 'Localize', 'administrator', 'localizejs', 'my_plugin_settings_page', $icon_svg);
+    $icon_svg = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+Cjxzdmcgd2lkdGg9IjE2MHB4IiBoZWlnaHQ9IjE2MHB4IiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczpza2V0Y2g9Imh0dHA6Ly93d3cuYm9oZW1pYW5jb2RpbmcuY29tL3NrZXRjaC9ucyI+CiAgICA8IS0tIEdlbmVyYXRvcjogU2tldGNoIDMuMy4zICgxMjA4MSkgLSBodHRwOi8vd3d3LmJvaGVtaWFuY29kaW5nLmNvbS9za2V0Y2ggLS0+CiAgICA8dGl0bGU+SWNvbjwvdGl0bGU+CiAgICA8ZGVzYz5DcmVhdGVkIHdpdGggU2tldGNoLjwvZGVzYz4KICAgIDxkZWZzPjwvZGVmcz4KICAgIDxnIGlkPSJMb2NhbGl6ZS1VSS1FbGVtZW50cyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc2tldGNoOnR5cGU9Ik1TUGFnZSI+CiAgICAgICAgPGcgaWQ9Ikljb24iIHNrZXRjaDp0eXBlPSJNU0FydGJvYXJkR3JvdXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2LjAwMDAwMCwgMTYuMDAwMDAwKSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSIjMjQ2Q0EwIj4KICAgICAgICAgICAgPHBhdGggZD0iTTY0LDEwMCBDODMuODgyMjUxLDEwMCAxMDAsODMuODgyMjUxIDEwMCw2NCBDMTAwLDQ0LjExNzc0OSA4My44ODIyNTEsMjggNjQsMjggQzQ0LjExNzc0OSwyOCAyOCw0NC4xMTc3NDkgMjgsNjQgQzI4LDgzLjg4MjI1MSA0NC4xMTc3NDksMTAwIDY0LDEwMCBaIE02NCwxMjAgQzk0LjkyNzk0NiwxMjAgMTIwLDk0LjkyNzk0NiAxMjAsNjQgQzEyMCwzMy4wNzIwNTQgOTQuOTI3OTQ2LDggNjQsOCBDMzMuMDcyMDU0LDggOCwzMy4wNzIwNTQgOCw2NCBDOCw5NC45Mjc5NDYgMzMuMDcyMDU0LDEyMCA2NCwxMjAgWiIgaWQ9Ik92YWwiIHNrZXRjaDp0eXBlPSJNU1NoYXBlR3JvdXAiPjwvcGF0aD4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==';
+    add_menu_page('Localize', 'Localize', 'administrator', 'localizejs', 'my_plugin_settings_page', $icon_svg);
 }
 
 // SET PROJECT KEY
 function my_plugin_settings() {
-	register_setting( 'my-plugin-settings-group', 'project_key' ,'localize_settings_validate');
-        register_setting( 'my-plugin-settings-group', 'localizejs_settings_url_options');
+    register_setting( 'my-plugin-settings-group', 'project_key' ,'localize_settings_validate');
+    register_setting( 'my-plugin-settings-group', 'localizejs_settings_url_options');
 }
 
 // SETTINGS PAGE SETUP
 function my_plugin_settings_page() {
-		?>
+        ?>
         <?php settings_errors(); ?>
-	<div class="wrap">
-		<h2>Localize Integration Settings</h2>
+    <div class="wrap">
+        <h2>Localize Integration Settings</h2>
 
         <p>Translate your WordPress site into multiple languages in minutes.</p>
         <p>To use this plugin, login to your <a target="_blank" href="https://localizejs.com/project">Localize Dashboard</a> to get your Project Key.</p>
         <p>Don't have an account? <a target="_blank" href="https://localizejs.com/signup">Signup for a 14 Day Free Trial</a></p>
 
-		<form method="post" action="options.php">
-		    <?php settings_fields( 'my-plugin-settings-group' ); ?>
-		    <?php do_settings_sections( 'my-plugin-settings-group' ); ?>
-		    <table class="form-table">
-		        <tr valign="top">
-		        <th scope="row">Project Key</th>
-		        <td><input type="text" name="project_key" placeholder="Enter Project Key" value="<?php echo esc_attr( get_option('project_key') ); ?>" /></td>
-		        </tr>
+        <form method="post" action="options.php">
+            <?php settings_fields( 'my-plugin-settings-group' ); ?>
+            <?php do_settings_sections( 'my-plugin-settings-group' ); ?>
+            <table class="form-table">
+                <tr valign="top">
+                <th scope="row">Project Key</th>
+                <td><input type="text" name="project_key" placeholder="Enter Project Key" value="<?php echo esc_attr( get_option('project_key') ); ?>" /></td>
+                </tr>
                         <tr valign="top">
                             <th scope="row">Select SEO Options </th>
                             <td>
@@ -129,20 +127,20 @@ function my_plugin_settings_page() {
                                 <p><label for="options_subdirectory"><input type="radio" <?php echo ($url_options==1)?'checked="checked"':"" ?> id="options_subdirectory" name="localizejs_settings_url_options" value="1" class="defaultState">Subdirectory - Add Localize to your site using language-specific subdirectories (e.g. https://example.com/es/).</label></p>
                                 <p><label for="options_subdomain"><input type="radio" <?php echo ($url_options==2)?'checked="checked"':"" ?> id="options_subdomain" name="localizejs_settings_url_options" value="2" class="defaultState">Subdomain - Add Localize to your site using language-specific subdomains (e.g. https://es.example.com/).</label></p>
                             </td>
-		        </tr>
-		    </table>
-		    <?php submit_button(); ?>
-		</form>
+                </tr>
+            </table>
+            <?php submit_button(); ?>
+        </form>
 
-		<a target="_blank" href="http://wordpress.org/support/view/plugin-reviews/localizejs?rate=5#postform">
-			<?php _e( 'Love Localize? Help spread the word by rating us 5* on WordPress.org', 'localizejs' ); ?>
-		</a>
-	</div>
-			<?php
+        <a target="_blank" href="http://wordpress.org/support/view/plugin-reviews/localizejs?rate=5#postform">
+            <?php _e( 'Love Localize? Help spread the word by rating us 5* on WordPress.org', 'localizejs' ); ?>
+        </a>
+    </div>
+            <?php
 }
 
-if(!function_exists('curl_init')) {
-    if(function_exists('http_response_code'))
+if (!function_exists('curl_init')) {
+    if (function_exists('http_response_code'))
         http_response_code(500);
 
     echo 'PHP Curl library is required';
@@ -162,61 +160,32 @@ function getAvailableLang() {
     curl_close($ch);
     $outputObj = json_decode($output);
     return $outputObj;
-        
 }
 
 function init_languages(){
-    if (!isset($_COOKIE['ljs-available-langs-wp']) || !isset($_COOKIE['ljs-source-lang-wp'])) {
-        //call to get the Languages through the API
+    if (!defined('AVAILABLE_LANGUAGES')) {
+        //call to get the source and target Languages through the API
         $resultObj = getAvailableLang();
-    }
-
-    // Get available languages from cookie if defined, otherwise define it.
-    $cookie_name = 'ljs-available-langs-wp';
-    if (!isset($_COOKIE[$cookie_name])) {
-        $cookie_value = json_encode($resultObj->el);
-        $cookie_expire = time() + 60*60*24*30; // set cookie lifetime for 30 days
-        setcookie($cookie_name, $cookie_value, $cookie_expire);
-
-        // Cookies aren't available until the next page load/refresh, so we need to set AVAILABLE_LANGUAGES locally in a constant.
-        define('AVAILABLE_LANGUAGES', $cookie_value);
-
-    } else {
-        $avail_langs_str = str_replace('\\', '', $_COOKIE[$cookie_name]);
-        $available_languages = json_decode($avail_langs_str);
+        $available_languages = json_encode($resultObj->el);
         define('AVAILABLE_LANGUAGES', $available_languages);
-    }
 
-    // Get source language from cookie if defined, otherwise define it.
-    $cookie_name = 'ljs-source-lang-wp';
-    if (!isset($_COOKIE[$cookie_name])) {
-        $cookie_value = $resultObj->source;
-        $cookie_expire = time() + 60*60*24*30; // set cookie lifetime for 30 days
-        setcookie($cookie_name, $cookie_value, $cookie_expire);
-
-        // Cookies aren't available until the next page load/refresh, so we need to set SOURCE_LANGUAGE locally in a constant.
+        $source_language = $resultObj->source;
         define('SOURCE_LANGUAGE', $resultObj->source);
-    } else {
-        define('SOURCE_LANGUAGE', $_COOKIE[$cookie_name]);
-    }
+    } 
 }
 
 function replace_siteurl($url) {
     
-    $url_collection = AVAILABLE_LANGUAGES;
+    $url_collection = json_decode(AVAILABLE_LANGUAGES);
     
     $url_array = explode('/', $_SERVER['REQUEST_URI']);
     
     $request_lang = $url_array[1];
     
     if (in_array($request_lang, $url_collection) && ($request_lang != SOURCE_LANGUAGE)) {
-        
         return $url."/".$request_lang;
-        
     } else {
-        
-            return $url;
-        
+        return $url;
     }
 }
 
@@ -225,7 +194,7 @@ function replace_siteurl_subdomain($url) {
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || $_SERVER['SERVER_PORT'] == 443) ? "https://" : "http://";
     $domainName = $_SERVER['HTTP_HOST'];
     
-    $url_collection = AVAILABLE_LANGUAGES;
+    $url_collection = json_decode(AVAILABLE_LANGUAGES);
     
     $domainArr = explode('.', $domainName);
 
@@ -250,7 +219,7 @@ function get_permalink_plain_set() {
 
 function wp_append_query_string( $url, $id ) {
     
-    $url_collection = AVAILABLE_LANGUAGES;
+    $url_collection = json_decode(AVAILABLE_LANGUAGES);
     $request_lang = $_GET['lang'];
 
     if (isset($request_lang) && $request_lang != SOURCE_LANGUAGE && in_array($request_lang, $url_collection)) {
@@ -293,7 +262,7 @@ function unparse_url( $parsed_url , $ommit = array( ) )
         {
             if ( isset( $p[ $key ] ) )
             {
-                $p[ $key ] = '';	
+                $p[ $key ] = '';    
             }
         }
     }
@@ -302,7 +271,7 @@ function unparse_url( $parsed_url , $ommit = array( ) )
 }
 
 function get_language_from_browser_url() {
-    $url_collection = AVAILABLE_LANGUAGES;
+    $url_collection = json_decode(AVAILABLE_LANGUAGES);
     
     
     if(get_permalink_plain_set()){
@@ -325,8 +294,8 @@ function get_language_from_browser_url() {
 
 function check_query_string_exists($url_query_str) {
     $url_query_str_arr = explode("=",$url_query_str);
-    if(count($url_query_str_arr)>0) {
-        if($url_query_str_arr[0]=="lang") {
+    if (count($url_query_str_arr) > 0) {
+        if ($url_query_str_arr[0] == "lang") {
             return true;
         } else {
             return false;
@@ -341,17 +310,15 @@ function query_string_update_lang($url_query) {
     if(strpos($url_query, "lang=") !== false){
 
         $final_query_string = array();
-        foreach($url_query_arr as &$url_query_str) {
+        foreach ($url_query_arr as &$url_query_str) {
 
-            if(check_query_string_exists($url_query_str)) {
+            if (check_query_string_exists($url_query_str)) {
 
                 $lang = get_language_from_browser_url();
-                if(!empty($lang)) {
+                if (!empty($lang)) {
                     $final_query_string[] = "lang=".$lang;
                 }
-
-            } else {
-                
+            } else { 
                 $final_query_string[] = $url_query_str;
             }
         }
@@ -368,7 +335,7 @@ function add_language_to_abs_url_path($components = array()) {
 
     $url_str = $components['path'];
     
-    if(!get_permalink_plain_set()) { 
+    if (!get_permalink_plain_set()) { 
         
         add_language_to_url_path($url_str);
         
@@ -386,33 +353,32 @@ function add_language_to_abs_url_path($components = array()) {
 
 function add_language_to_url_path($url_str) {
     
-    if(!get_permalink_plain_set()) { 
-        if($url_str[0]=="/") {
+    if (!get_permalink_plain_set()) { 
+        if ($url_str[0] == "/") {
             $url = substr($url_str, 1);
             $removedSlash=true;
         }
         $url_arr = explode("/",$url);   
 
-        if(count($url_arr)>0) {
+        if (count($url_arr) > 0) {
             $lng = $url_arr[0];
 
             $request_lang = get_language_from_browser_url();
 
-            if(!empty($request_lang)) {
-                if($lng==$request_lang) {
+            if (!empty($request_lang)) {
+                if ($lng == $request_lang) {
                     return $url_str;
                 } else {
                     return (($removedSlash)?"/".$request_lang:"")."/".$url;
                 }
 
             } else {
-                    return $url_str;
+                return $url_str;
 
             }
         }
     } 
     return $url;
-    
 }
 
 function wp_append_query($string) {
@@ -420,12 +386,12 @@ function wp_append_query($string) {
     $regexp = "<a\s[^>]*href=(\"??)([^#\"][^\" >]*?)\1[^>]*>(.*)<\/a>";
     preg_match_all("/$regexp/siU", $string, $matchArray);
     
-    foreach(array_unique($matchArray[2]) as $match){
+    foreach (array_unique($matchArray[2]) as $match){
         $components = parse_url($match);
         
-		print "<br>wp_append_query() we have a match<br>";        
+        print "<br>wp_append_query() we have a match<br>";        
         print_r($components);
-		//exit();
+        //exit();
         
         if (!empty($components['host']) ) {
             //handle for absolute path
@@ -456,22 +422,22 @@ function wp_permalink_plain() {
 function localizejs_get_settings()  {
     
     $url_options = get_option( 'localizejs_settings_url_options' );
-    if($url_options==0) {
+    if ($url_options == 0) {
         // do nothing
     }
-    else if($url_options==1) {
+    else if ($url_options == 1) {
         init_languages();
         add_filter( 'the_content', 'wp_append_query', 10, 3 );
-        if(get_permalink_plain_set()) {
+        if (get_permalink_plain_set()) {
             wp_permalink_plain();
         } else {
             add_filter('option_home', 'replace_siteurl');
         }
     }
-    else if($url_options==2) {
+    else if ($url_options == 2) {
         init_languages();
         add_filter( 'the_content', 'wp_append_query', 10, 3 );
-        if(get_permalink_plain_set()) {
+        if (get_permalink_plain_set()) {
             wp_permalink_plain();
         }
         add_filter('option_home', 'replace_siteurl_subdomain');
@@ -481,6 +447,3 @@ function localizejs_get_settings()  {
 }
 
 add_action('init','localizejs_get_settings',1);
-
-
-

@@ -2,9 +2,9 @@
 Contributors: kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
 Requires at least: 3.0
-Tested up to: 5.5.1
+Tested up to: 5.8
 Requires PHP: 5.2.4 
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,11 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+
+= 1.1.5 =
+* Fixed a bug which didn't allow the addition of new languages (after the plugin was already in use), by removing the cookie that saved the list of languages. Cookies are no longer used for anything. 
+* Fixed a bug which didn't allow directly switching between target languages when using the subdirectories option.
+* Refactored the code to make it easier to read and maintain.
 
 = 1.1.4 =
 * Fixed a bug so that anchor links now work when using subdirectories/subdomains.
