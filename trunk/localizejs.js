@@ -164,13 +164,14 @@ function getAllQueryParams(){
 if (PROJECT_KEY) {
     let params = {
         key: PROJECT_KEY,
-        rememberLanguage: true,
+        rememberLanguage: (URL_OPTIONS != 1),
         blockedIds: ['wpadminbar'],
     }
     try {
         if (OVERRIDE_LANG) {
             params.targetLanguage = OVERRIDE_LANG;
         }
+
     } catch (err) {}
     Localize.initialize(params);
 }
