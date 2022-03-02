@@ -32,6 +32,8 @@
 */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+// imports
+require(plugin_dir_path(__FILE__) . 'includes/class-localize-main.php');
 
 // Initialize Localize
 add_action('init','init_function');
@@ -74,7 +76,16 @@ function add_localizejs_script() {
     
     if ($localizejs_settings_url_options > 0 && $localizejs_settings_url_options <= 2) {
         init_languages();
-        wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', (defined('AVAILABLE_LANGUAGES')) ? json_decode(AVAILABLE_LANGUAGES) : []);
+
+        $langs = (defined('AVAILABLE_LANGUAGES')) ? json_decode(AVAILABLE_LANGUAGES) : [];
+
+        $localize = new Localize_Main();
+        $lang = $localize->detectLanguage(1, $langs);
+        if ($lang) {
+            wp_add_inline_script('localizeFallback', "const OVERRIDE_LANG = '$lang'", 'before');
+        } 
+
+        wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', $langs);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', (defined('SOURCE_LANGUAGE')) ? SOURCE_LANGUAGE : NULL);
         wp_localize_script( 'localizeFallback', 'localize_conf', array('permalink_plain'=>get_permalink_plain_set()));
     } else {

@@ -7,8 +7,8 @@
     <p>Don't have an account? <a target="_blank" href="https://localizejs.com/signup">Signup for a 14 Day Free Trial</a></p>
 
     <form method="post" action="options.php">
-        <?php settings_fields( 'my-plugin-settings-group' ); ?>
-        <?php do_settings_sections( 'my-plugin-settings-group' ); ?>
+        <?php settings_fields( 'localize-settings-group' ); ?>
+        <?php do_settings_sections( 'localize-settings-group' ); ?>
         <table class="form-table">
             <tr valign="top">
                 <th scope="row">Project Key</th>

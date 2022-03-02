@@ -162,9 +162,15 @@ function getAllQueryParams(){
 }
 
 if (PROJECT_KEY) {
-    Localize.initialize({ 
-        key: PROJECT_KEY, 
+    let params = {
+        key: PROJECT_KEY,
         rememberLanguage: true,
         blockedIds: ['wpadminbar'],
-    });
+    }
+    try {
+        if (OVERRIDE_LANG) {
+            params.targetLanguage = OVERRIDE_LANG;
+        }
+    } catch (err) {}
+    Localize.initialize(params);
 }
