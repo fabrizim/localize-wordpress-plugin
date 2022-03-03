@@ -48,10 +48,6 @@ Localize.on('setLanguage', function(data, event) {
 
                         window.location.href=urlFilter("/"+finalPath);
 
-                    } else {
-
-                        window.location.href=urlFilter("/");
-
                     }
 
                 }
