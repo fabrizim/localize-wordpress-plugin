@@ -13,18 +13,18 @@ Localize.on('setLanguage', function(data, event) {
             case "1": // Subdirectories
                 localStorage.setItem('loadedLang', data.to);
 
+                let pathArr = window.location.pathname.split('/');
+                let search = window.location.search;
+                let lang = pathArr[1];
+
+                if(AVAILABLE_LANGUAGES.includes(lang)) {
+                    pathArr.splice(0,2);
+                }
+
+                let finalPath = pathArr.join('/');
+                finalPath = finalPath + search;
+
                 if (data.to != SOURCE_LANGUAGE) {
-
-                    var pathArr = window.location.pathname.split('/');
-                    var search = window.location.search;
-                    var lang = pathArr[1];
-
-                    if(AVAILABLE_LANGUAGES.includes(lang)) {
-                        pathArr.splice(0,2);
-                    }
-
-                    var finalPath = pathArr.join('/');
-                    finalPath = finalPath + search;
 
 
                     if(localize_conf.permalink_plain=='1') {
@@ -48,6 +48,8 @@ Localize.on('setLanguage', function(data, event) {
 
                         window.location.href=urlFilter("/"+finalPath);
 
+                    } else {
+                        window.location.href=urlFilter("/");
                     }
 
                 }
@@ -57,14 +59,14 @@ Localize.on('setLanguage', function(data, event) {
 
                 if (AVAILABLE_LANGUAGES.includes(data.to)) {
 
-                    var hostname = location.hostname.split('.');
-                    var lang = hostname[0];
+                    let hostname = location.hostname.split('.');
+                    let lang = hostname[0];
 
                     if(AVAILABLE_LANGUAGES.includes(lang)) {
                         hostname.shift();
                     }
 
-                    var hostNameFinal = hostname.join('.');
+                    let hostNameFinal = hostname.join('.');
 
 
                     if (data.to == SOURCE_LANGUAGE) {
