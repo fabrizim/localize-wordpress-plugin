@@ -43,7 +43,9 @@ function init_function() {
     add_action( 'wp_enqueue_scripts', 'add_localizejs_script', 1);
     add_action( 'admin_menu', 'localize_plugin_menu');
     add_action( 'admin_init', 'localize_plugin_settings' );
+
 };
+
 
 function localize_settings_validate($input) {
 
@@ -79,11 +81,13 @@ function add_localizejs_script() {
 
         $langs = (defined('AVAILABLE_LANGUAGES')) ? json_decode(AVAILABLE_LANGUAGES) : [];
 
-        $localize = new Localize_Main();
-        $lang = $localize->detectLanguage(1, $langs);
+        $localize = new Localize_Main($langs);
+        $lang = $localize->detectLanguage(1);
         if ($lang) {
             wp_add_inline_script('localizeFallback', "const OVERRIDE_LANG = '$lang'", 'before');
-        } 
+        }
+
+        add_filter( 'walker_nav_menu_start_el', [$localize, 'addLanguageToLinks'], 10, 2);
 
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', $langs);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', (defined('SOURCE_LANGUAGE')) ? SOURCE_LANGUAGE : NULL);
