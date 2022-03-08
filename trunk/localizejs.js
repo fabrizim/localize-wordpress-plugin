@@ -1,9 +1,9 @@
 !function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
 
-Localize.on("initialize", function(data) {
-    console.log("Localize was initialized: ");
-    console.log(data);
-});
+// Localize.on("initialize", function(data) {
+//     console.log("Localize was initialized: ");
+//     console.log(data);
+// });
 
 Localize.on('setLanguage', function(data, event) {
     if (localStorage.getItem('loadedLang') !== data.to) {
@@ -56,7 +56,6 @@ Localize.on('setLanguage', function(data, event) {
                 break;
             case "2": // Subdomains
                 localStorage.setItem('loadedLang', data.to);
-
                 if (AVAILABLE_LANGUAGES.includes(data.to)) {
 
                     let hostname = location.hostname.split('.');
@@ -109,7 +108,6 @@ function setLanguageByQueryParams(lng) {
     url.search = search_params.toString();
 
     var new_url = url.toString();
-    console.log(new_url);
     return new_url;
 
 }

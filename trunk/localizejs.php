@@ -82,9 +82,11 @@ function add_localizejs_script() {
         $langs = (defined('AVAILABLE_LANGUAGES')) ? json_decode(AVAILABLE_LANGUAGES) : [];
 
         $localize = new Localize_Main($langs);
-        $lang = $localize->detectLanguage(1);
+        if ($localizejs_settings_url_options == 1) {
+            $lang = $localize->detectLanguage() ?? SOURCE_LANGUAGE;
+        }
         if ($lang) {
-            wp_add_inline_script('localizeFallback', "const OVERRIDE_LANG = '$lang'", 'before');
+            wp_add_inline_script('localizeFallback', "const OVERRIDE_LANG = '${lang}'", 'before');
         }
 
         add_filter( 'walker_nav_menu_start_el', [$localize, 'addLanguageToLinks'], 10, 2);
@@ -135,8 +137,7 @@ function getAvailableLang() {
     $output=curl_exec($ch);
  
     curl_close($ch);
-    $outputObj = json_decode($output);
-    return $outputObj;
+    return json_decode($output);
 }
 
 function init_languages(){
@@ -299,7 +300,7 @@ function query_string_update_lang($url_query) {
                 $final_query_string[] = $url_query_str;
             }
         }
-        print_r($final_query_string);
+//        print_r($final_query_string);
 
     } else {
         $final_query_string[] = get_language_from_browser_url();
@@ -367,7 +368,7 @@ function wp_append_query($string) {
         $components = parse_url($match);
         
         print "<br>wp_append_query() we have a match<br>";        
-        print_r($components);
+//        print_r($components);
         //exit();
         
         if (!empty($components['host']) ) {
