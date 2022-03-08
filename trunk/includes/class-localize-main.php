@@ -39,6 +39,9 @@ if ( !class_exists('Localize_Main')) {
 
         private function findLanguageInUrl($url) {
             preg_match('/\/(.*?)\//', parse_url($url, PHP_URL_PATH), $link);
+            if (count($link) < 1) {
+                return '';
+            }
             if (array_search($link[1], $this->langs) !== false) {
                 return $link[1];
             }
