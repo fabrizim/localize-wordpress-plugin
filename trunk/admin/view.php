@@ -3,8 +3,8 @@
     <h2>Localize Integration Settings</h2>
 
     <p>Translate your WordPress site into multiple languages in minutes.</p>
-    <p>To use this plugin, login to your <a target="_blank" href="https://localizejs.com/project">Localize Dashboard</a> to get your Project Key.</p>
-    <p>Don't have an account? <a target="_blank" href="https://localizejs.com/signup">Signup for a 14 Day Free Trial</a></p>
+    <p>To use this plugin, login to your <a target="_blank" href="https://app.localizejs.com/project">Localize Dashboard</a> to get your Project Key.</p>
+    <p>Don't have an account? <a target="_blank" href="https://localizejs.com/signup">Signup for a Free Trial</a></p>
 
     <form method="post" action="options.php">
         <?php settings_fields( 'localize-settings-group' ); ?>
