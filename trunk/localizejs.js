@@ -56,7 +56,6 @@ Localize.on('setLanguage', function(data, event) {
                 break;
             case "2": // Subdomains
                 localStorage.setItem('loadedLang', data.to);
-
                 if (AVAILABLE_LANGUAGES.includes(data.to)) {
 
                     let hostname = location.hostname.split('.');

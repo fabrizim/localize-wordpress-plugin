@@ -9,12 +9,9 @@ if ( !class_exists('Localize_Main')) {
             $this->langs = $langs;
         }
 
-        public function detectLanguage($seoType)
+        public function detectLanguage()
         {
-            if ($seoType === 1) {
-                return $this->findLanguageInUrl(get_permalink());
-            }
-            return false;
+            return $this->findLanguageInUrl(get_permalink());
         }
 
         public function addLanguageToLinks($html, $args) {
