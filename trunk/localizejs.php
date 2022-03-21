@@ -34,6 +34,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 // imports
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-main.php');
+require(plugin_dir_path(__FILE__) . 'includes/class-localize-api.php');
+
 
 // Initialize Localize
 add_action('init','init_function');
@@ -118,36 +120,13 @@ function localize_plugin_settings() {
     register_setting( 'localize-settings-group', 'localizejs_settings_url_options');
 }
 
-if (!function_exists('curl_init')) {
-    if (function_exists('http_response_code'))
-        http_response_code(500);
-
-    echo 'PHP Curl library is required';
-    exit;
-}
-
-function getAvailableLang() {
-    
-    $project_key = get_option( 'project_key' );
-    
-    $ch = curl_init("https://global.localizecdn.com/api/lib/".$project_key."/t?v=000&requestor=wp");  
- 
-    curl_setopt( $ch, CURLOPT_HTTPHEADER, array('Content-Type:application/json'));
-    curl_setopt($ch,CURLOPT_RETURNTRANSFER,true);
-    $output=curl_exec($ch);
- 
-    curl_close($ch);
-    return json_decode($output);
-}
-
 function init_languages(){
     if (!defined('AVAILABLE_LANGUAGES')) {
         //call to get the source and target Languages through the API
-        $resultObj = getAvailableLang();
+        $localize_api = new Localize_API();
+        $resultObj = $localize_api->getAvailableLangs();
         $available_languages = json_encode($resultObj->el);
         define('AVAILABLE_LANGUAGES', $available_languages);
-
-        $source_language = $resultObj->source;
         define('SOURCE_LANGUAGE', $resultObj->source);
     } 
 }
