@@ -3,14 +3,19 @@ if ( !class_exists('Localize_Main')) {
     class Localize_Main
     {
         protected array $langs;
+        protected Localize_Settings $localize_Settings;
 
         public function __construct($langs = [])
         {
             $this->langs = $langs;
+            $this->localize_Settings = new Localize_Settings();
         }
 
         public function detectLanguage()
         {
+            if ($this->localize_Settings->get_permalink_plain_set()) {
+                return $_GET['lang'] ?? null;
+            }
             return $this->findLanguageInUrl(get_permalink());
         }
 
@@ -30,7 +35,7 @@ if ( !class_exists('Localize_Main')) {
             }
 
             $wp_lang = parse_url(get_home_url(), PHP_URL_PATH);
-            // home url will have language in it so we replace the host name with the home url
+            // home url will have language in it, so we replace the host name with the home url
             return str_replace($wp_host , "$wp_host$wp_lang" , $html);
         }
 

@@ -88,16 +88,12 @@ function urlFilter(url) {
 }
 
 function setLanguageByQueryParams(lng) {  
-    
     let url = new URL(window.location.href);
 
     let query_string = url.search;
 
     let search_params = new URLSearchParams(query_string);
-
-    // new value of "lang" is set here if not exists
-    if(!search_params.has('lang'))
-        search_params.set('lang', lng);
+    search_params.set('lang', lng); // always set language even if it's the same
 
     url.search = search_params.toString();
 
