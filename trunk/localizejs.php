@@ -68,8 +68,6 @@ function add_localizejs_script() {
     $project_key = get_option( 'project_key' );
     $localizejs_settings_url_options = get_option( 'localizejs_settings_url_options' );
 
-    $permalink_plain = (get_option( 'permalink_structure')=="")?true:false;
-
     wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
     wp_register_script('localizeFallback', plugins_url('/localizejs.js',__FILE__) , false, null, false);
 
@@ -87,7 +85,11 @@ function add_localizejs_script() {
 
         $localize = new Localize_Main($langs);
         if ($localizejs_settings_url_options == 1) {
-            $lang = $localize->detectLanguage() ?? SOURCE_LANGUAGE;
+            if (get_permalink_plain_set()) {
+                $lang = $_GET['lang'] ?? SOURCE_LANGUAGE;
+            } else {
+                $lang = $localize->detectLanguage() ?? SOURCE_LANGUAGE;
+            }
         }
         if ($lang) {
             wp_add_inline_script('localizeFallback', "const OVERRIDE_LANG = '${lang}'", 'before');
@@ -97,7 +99,7 @@ function add_localizejs_script() {
 
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', $langs);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', (defined('SOURCE_LANGUAGE')) ? SOURCE_LANGUAGE : NULL);
-        wp_localize_script( 'localizeFallback', 'localize_conf', array('permalink_plain'=>get_permalink_plain_set()));
+        wp_localize_script( 'localizeFallback', 'localize_conf', ['permalink_plain'=>get_permalink_plain_set()]);
     } else {
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', []);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', NULL);
@@ -161,19 +163,17 @@ function replace_siteurl_subdomain($url) {
 }
 
 function get_permalink_plain_set() {
-    $ps = (get_option( 'permalink_structure')=="")?true:false;
-    return $ps;
+    return get_option( 'permalink_structure')=="";
 }
 
 function wp_append_query_string( $url, $id ) {
+
     $url_collection = json_decode(AVAILABLE_LANGUAGES);
     $request_lang = $_GET['lang'] ?? 'en';
 
     if (isset($request_lang) && $request_lang != SOURCE_LANGUAGE && in_array($request_lang, $url_collection)) {
-        $set_lang = $request_lang;
-        $url = add_query_arg( 'lang', $set_lang , $url );
-        return $url;
-    } 
+        return add_query_arg( 'lang', $request_lang , $url );
+    }
     return $url;
 }
 
@@ -219,7 +219,7 @@ function unparse_url( $parsed_url , $ommit = array( ) )
 
 function get_language_from_browser_url() {
     $url_collection = json_decode(AVAILABLE_LANGUAGES);
-    
+    echo "BROWSER"; exit();
     
     if(get_permalink_plain_set()){
         $request_lang = $_GET['lang'];
@@ -329,17 +329,12 @@ function add_language_to_url_path($url_str) {
 }
 
 function wp_append_query($string) {
-    
     $regexp = "<a\s[^>]*href=(\"??)([^#\"][^\" >]*?)\1[^>]*>(.*)<\/a>";
     preg_match_all("/$regexp/siU", $string, $matchArray);
     
     foreach (array_unique($matchArray[2]) as $match){
         $components = parse_url($match);
-        
-        print "<br>wp_append_query() we have a match<br>";        
-//        print_r($components);
-        //exit();
-        
+
         if (!empty($components['host']) ) {
             //handle for absolute path
             $retlink = add_language_to_abs_url_path($components);

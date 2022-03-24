@@ -1,9 +1,4 @@
-!function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
-
-// Localize.on("initialize", function(data) {
-//     console.log("Localize was initialized: ");
-//     console.log(data);
-// });
+ !function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
 
 Localize.on('setLanguage', function(data, event) {
     if (localStorage.getItem('loadedLang') !== data.to) {
@@ -26,13 +21,12 @@ Localize.on('setLanguage', function(data, event) {
 
                 if (data.to != SOURCE_LANGUAGE) {
 
-
-                    if(localize_conf.permalink_plain=='1') {
+                    if(localize_conf.permalink_plain == '1') {
 
                         window.location.href=setLanguageByQueryParams(data.to);
 
                     }
-                    else { //if(finalPath!="") 
+                    else {
 
                         window.location.href=urlFilter('/'+data.to+"/"+finalPath);
 
@@ -95,11 +89,11 @@ function urlFilter(url) {
 
 function setLanguageByQueryParams(lng) {  
     
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
+    let query_string = url.search;
 
-    var search_params = new URLSearchParams(query_string); 
+    let search_params = new URLSearchParams(query_string);
 
     // new value of "lang" is set here if not exists
     if(!search_params.has('lang'))
@@ -107,54 +101,50 @@ function setLanguageByQueryParams(lng) {
 
     url.search = search_params.toString();
 
-    var new_url = url.toString();
-    return new_url;
+    return url.toString();
 
 }
 
 function removeLanguageByQueryParams() {  
     
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
+    let query_string = url.search;
 
-    var search_params = new URLSearchParams(query_string); 
+    let search_params = new URLSearchParams(query_string);
     
     // new value of "lang" is set here if not exists
     if(search_params.has('lang'))
         search_params.delete('lang');
     
-    var searchString = decodeURIComponent(search_params.toString());
-    var newUrl = (searchString ? '?' : '' ) + searchString;
+    let searchString = decodeURIComponent(search_params.toString());
+    let newUrl = (searchString ? '?' : '' ) + searchString;
 
     // change the search property of the main url
     url.search = newUrl;
     
     // the new url string
-    var new_url = url.toString();
+    return url.toString();
 
-    return new_url;
 
 }
 
 function getLanguageFromQueryParams() {  
     
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
+    let query_string = url.search;
 
-    var search_params = new URLSearchParams(query_string); 
+    let search_params = new URLSearchParams(query_string);
     
     return search_params.get('lang');
 
 }
 
 function getAllQueryParams(){
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
-    
-    return query_string;
+    return url.search;
 }
 
 if (PROJECT_KEY) {
