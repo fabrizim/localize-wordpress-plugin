@@ -75,6 +75,10 @@ Any updates made to the library itself will be automatically reflected in the pl
 
 == Changelog ==
 
+= 1.2.1 =
+* Fix issues with language tag in plain permalinks.
+* Rewrite all links in page when using subdirectory SEO mode.
+
 = 1.2.0 =
 * Added support for language code in custom post types.
 * Fixed subdirectories not loading correct language.
