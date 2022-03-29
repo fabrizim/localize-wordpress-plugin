@@ -114,11 +114,9 @@ function removeLanguageByQueryParams() {
         search_params.delete('lang');
     
     let searchString = decodeURIComponent(search_params.toString());
-    let newUrl = (searchString ? '?' : '' ) + searchString;
-
     // change the search property of the main url
-    url.search = newUrl;
-    
+    url.search = (searchString ? '?' : '' ) + searchString;
+
     // the new url string
     return url.toString();
 
@@ -143,6 +141,39 @@ function getAllQueryParams(){
     return url.search;
 }
 
+function addLanguageToLinks() {
+    if (URL_OPTIONS == '1') { // only use if subdirectories seo is set
+        const links = document.querySelectorAll('a');
+        links.forEach((link) => {
+            if (link.href) {
+                let url = new URL(link.href);
+                if (url.hostname === document.domain) {
+                    if (url.pathname) {
+                        const lang = findLanguageInPath(url.pathname);
+
+                        if (!lang && !url.pathname.includes('wp-admin')) {
+                            const docUrl = new URL(document.URL);
+                            const docLang = findLanguageInPath(docUrl.pathname);
+                            if (docLang) {
+                                url.pathname = `/${docLang}${url.pathname}`;
+                                link.href = url.href;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
+
+function findLanguageInPath(path) {
+    const pathArray = path?.split('/');
+    if (AVAILABLE_LANGUAGES.includes(pathArray[1])) {
+        return pathArray[1];
+    }
+    return null;
+}
+
 if (PROJECT_KEY) {
     let params = {
         key: PROJECT_KEY,
@@ -155,5 +186,10 @@ if (PROJECT_KEY) {
         }
 
     } catch (err) {}
+
     Localize.initialize(params);
+
+    document.addEventListener("DOMContentLoaded", function(event) {
+        addLanguageToLinks();
+    });
 }
