@@ -142,7 +142,8 @@ function getAllQueryParams(){
 }
 
 function addLanguageToLinks() {
-    if (URL_OPTIONS == '1') { // only use if subdirectories seo is set
+    // only use if subdirectories seo is set and plain permalinks aren't set, e.g. /es/my-page/ and not ?p=4&lang=es
+    if (URL_OPTIONS == '1' && localize_conf.permalink_plain != '1') {
         const links = document.querySelectorAll('a');
         links.forEach((link) => {
             if (link.href) {
