@@ -1,9 +1,4 @@
-!function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
-
-// Localize.on("initialize", function(data) {
-//     console.log("Localize was initialized: ");
-//     console.log(data);
-// });
+ !function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
 
 Localize.on('setLanguage', function(data, event) {
     if (localStorage.getItem('loadedLang') !== data.to) {
@@ -26,13 +21,12 @@ Localize.on('setLanguage', function(data, event) {
 
                 if (data.to != SOURCE_LANGUAGE) {
 
-
-                    if(localize_conf.permalink_plain=='1') {
+                    if(localize_conf.permalink_plain == '1') {
 
                         window.location.href=setLanguageByQueryParams(data.to);
 
                     }
-                    else { //if(finalPath!="") 
+                    else {
 
                         window.location.href=urlFilter('/'+data.to+"/"+finalPath);
 
@@ -94,67 +88,91 @@ function urlFilter(url) {
 }
 
 function setLanguageByQueryParams(lng) {  
-    
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
+    let query_string = url.search;
 
-    var search_params = new URLSearchParams(query_string); 
-
-    // new value of "lang" is set here if not exists
-    if(!search_params.has('lang'))
-        search_params.set('lang', lng);
+    let search_params = new URLSearchParams(query_string);
+    search_params.set('lang', lng); // always set language even if it's the same
 
     url.search = search_params.toString();
 
-    var new_url = url.toString();
-    return new_url;
+    return url.toString();
 
 }
 
 function removeLanguageByQueryParams() {  
     
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
+    let query_string = url.search;
 
-    var search_params = new URLSearchParams(query_string); 
+    let search_params = new URLSearchParams(query_string);
     
     // new value of "lang" is set here if not exists
     if(search_params.has('lang'))
         search_params.delete('lang');
     
-    var searchString = decodeURIComponent(search_params.toString());
-    var newUrl = (searchString ? '?' : '' ) + searchString;
-
+    let searchString = decodeURIComponent(search_params.toString());
     // change the search property of the main url
-    url.search = newUrl;
-    
-    // the new url string
-    var new_url = url.toString();
+    url.search = (searchString ? '?' : '' ) + searchString;
 
-    return new_url;
+    // the new url string
+    return url.toString();
+
 
 }
 
 function getLanguageFromQueryParams() {  
     
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
+    let query_string = url.search;
 
-    var search_params = new URLSearchParams(query_string); 
+    let search_params = new URLSearchParams(query_string);
     
     return search_params.get('lang');
 
 }
 
 function getAllQueryParams(){
-    var url = new URL(window.location.href);
+    let url = new URL(window.location.href);
 
-    var query_string = url.search;
-    
-    return query_string;
+    return url.search;
+}
+
+function addLanguageToLinks() {
+    // only use if subdirectories seo is set and plain permalinks aren't set, e.g. /es/my-page/ and not ?p=4&lang=es
+    if (URL_OPTIONS == '1' && localize_conf.permalink_plain != '1') {
+        const links = document.querySelectorAll('a');
+        links.forEach((link) => {
+            if (link.href) {
+                let url = new URL(link.href);
+                if (url.hostname === document.domain) {
+                    if (url.pathname) {
+                        const lang = findLanguageInPath(url.pathname);
+
+                        if (!lang && !url.pathname.includes('wp-admin')) {
+                            const docUrl = new URL(document.URL);
+                            const docLang = findLanguageInPath(docUrl.pathname);
+                            if (docLang) {
+                                url.pathname = `/${docLang}${url.pathname}`;
+                                link.href = url.href;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+}
+
+function findLanguageInPath(path) {
+    const pathArray = path?.split('/');
+    if (AVAILABLE_LANGUAGES.includes(pathArray[1])) {
+        return pathArray[1];
+    }
+    return null;
 }
 
 if (PROJECT_KEY) {
@@ -169,5 +187,10 @@ if (PROJECT_KEY) {
         }
 
     } catch (err) {}
+
     Localize.initialize(params);
+
+    document.addEventListener("DOMContentLoaded", function(event) {
+        addLanguageToLinks();
+    });
 }
