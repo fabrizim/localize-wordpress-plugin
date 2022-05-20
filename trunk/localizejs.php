@@ -3,8 +3,8 @@
  * Plugin Name: Localize Integration
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
- * Author: Kirk Bobash and Payoda for Localize
- * Version: 1.2.1
+ * Author: Localize
+ * Version: 1.2.2
  * Author URI: https://localizejs.com
  */
 
