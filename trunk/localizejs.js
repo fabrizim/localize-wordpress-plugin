@@ -1,6 +1,8 @@
  !function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
-
-Localize.on('setLanguage', function(data, event) {
+ /**
+  * Localize Plugin v. 1.2.2
+  */
+ Localize.on('setLanguage', function(data, event) {
     if (localStorage.getItem('loadedLang') !== data.to) {
         switch (URL_OPTIONS) {
             case "0": // No SEO option
@@ -142,6 +144,7 @@ function getAllQueryParams(){
 }
 
 function addLanguageToLinks() {
+    const EXCLUDED_PATHS = ['wp-content', 'wp-admin'];
     // only use if subdirectories seo is set and plain permalinks aren't set, e.g. /es/my-page/ and not ?p=4&lang=es
     if (URL_OPTIONS == '1' && localize_conf.permalink_plain != '1') {
         const links = document.querySelectorAll('a');
@@ -150,9 +153,14 @@ function addLanguageToLinks() {
                 let url = new URL(link.href);
                 if (url.hostname === document.domain) {
                     if (url.pathname) {
+                        for (let i = 0; i < EXCLUDED_PATHS.length; i++) {
+                            if (url.pathname.includes(EXCLUDED_PATHS[i])) {
+                                return;
+                            }
+                        }
                         const lang = findLanguageInPath(url.pathname);
 
-                        if (!lang && !url.pathname.includes('wp-admin')) {
+                        if (!lang) {
                             const docUrl = new URL(document.URL);
                             const docLang = findLanguageInPath(docUrl.pathname);
                             if (docLang) {
