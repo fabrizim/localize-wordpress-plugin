@@ -1,8 +1,8 @@
 === Localize - Website Translation Integration ===
 Contributors: dereklocalize, kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
-Requires at least: 3.0
-Tested up to: 5.9
+Requires at least: 5.0
+Tested up to: 6.0
 Requires PHP: 7.4
 Stable tag: 1.2.2
 License: GPLv2 or later
@@ -74,6 +74,9 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.2.3 =
+* Gracefully fail when Localize service is not reachable.
+
 = 1.2.2 =
 * Do not add language subdirectory for wp-content paths.
 
