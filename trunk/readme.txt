@@ -74,6 +74,9 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.2.4 =
+* Fix CDN path.
+
 = 1.2.3 =
 * Gracefully fail when Localize service is not reachable.
 

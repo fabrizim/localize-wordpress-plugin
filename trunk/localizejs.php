@@ -4,7 +4,7 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Localize
- * Version: 1.2.3
+ * Version: 1.2.4
  * Author URI: https://localizejs.com
  */
 
@@ -69,8 +69,7 @@ function add_localizejs_script() {
     $project_key = get_option( 'project_key' );
     $localizejs_settings_url_options = get_option( 'localizejs_settings_url_options' );
 
-    wp_register_script('localize', ( 'https://app.lz.dev:8094/client/built/localize.js' ), false, null, false);
-//    wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
+    wp_register_script('localize', ( '//global.localizecdn.com/localize.js' ), false, null, false);
     wp_register_script('localizeFallback', plugins_url('/localizejs.js',__FILE__) , false, null, false);
 
     wp_enqueue_script( 'localize' );
