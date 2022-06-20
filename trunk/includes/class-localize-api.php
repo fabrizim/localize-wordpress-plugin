@@ -9,8 +9,9 @@ if ( !class_exists('Localize_API')) {
             $project_key = get_option('project_key');
 
             $args = ['headers' => ['Content-Type: application/json']];
+            $url = "https://global.localizecdn.com";
 
-            $response = wp_remote_get("https://global.localizecdn.com/api/lib/" . $project_key . "/t?v=000&requestor=wp", $args);
+            $response = wp_remote_get($url . "/api/lib/" . $project_key . "/t?v=000&requestor=wp", $args);
             return json_decode(wp_remote_retrieve_body($response));
         }
     }
