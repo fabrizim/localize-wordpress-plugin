@@ -145,7 +145,7 @@ function getAllQueryParams(){
 
 function addLanguageToLinks() {
     const EXCLUDED_PATHS = ['wp-content', 'wp-admin'];
-    // only use if subdirectories seo is set and plain permalinks aren't set, e.g. /es/my-page/ and not ?p=4&lang=es
+    // only use if subdirectories seo is set and plain permalinks aren't set, i.e. /es/my-page/ and not ?p=4&lang=es
     if (URL_OPTIONS == '1' && localize_conf.permalink_plain != '1') {
         const links = document.querySelectorAll('a');
         links.forEach((link) => {
@@ -155,6 +155,13 @@ function addLanguageToLinks() {
                     if (url.pathname) {
                         for (let i = 0; i < EXCLUDED_PATHS.length; i++) {
                             if (url.pathname.includes(EXCLUDED_PATHS[i])) {
+                                // sometimes other code can add the base url containing the language which shouldn't be here
+                                //   so, we go ahead and remove the language if it exists.
+                                const lang = findLanguageInPath(url.pathname);
+                                if (lang) {
+                                    url.pathname = removeLanguageFromPath(url.pathname);
+                                    link.href = url.href;
+                                }
                                 return;
                             }
                         }
@@ -176,11 +183,22 @@ function addLanguageToLinks() {
 }
 
 function findLanguageInPath(path) {
-    const pathArray = path?.split('/');
-    if (AVAILABLE_LANGUAGES.includes(pathArray[1])) {
-        return pathArray[1];
+    if (path) {
+        const pathArray = path.split('/');
+        if (AVAILABLE_LANGUAGES.includes(pathArray[1])) {
+            return pathArray[1];
+        }
     }
     return null;
+}
+
+function removeLanguageFromPath(path) {
+    if (path) {
+        const pathArray = path.split('/');
+        pathArray.splice(1,1);
+        return pathArray.join('/');
+    }
+    return path;
 }
 
 if (PROJECT_KEY) {
