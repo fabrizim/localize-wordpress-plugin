@@ -2,8 +2,8 @@
 Contributors: dereklocalize, kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
 Requires at least: 5.0
-Tested up to: 6.0
-Requires PHP: 7.4
+Tested up to: 6.1.1
+Requires PHP: 8.0
 Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -33,7 +33,7 @@ Translate your WordPress site into multiple languages in minutes.
 
 = Minimum Requirements =
 * WordPress 5.0
-* PHP version 7.4
+* PHP version 8.0
 * MySQL version 5.7 or MariaDB version 10.2
 
 = Automatic Installation =
