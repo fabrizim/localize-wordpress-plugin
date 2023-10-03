@@ -2,7 +2,7 @@
 Contributors: dereklocalize, kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
 Requires at least: 5.0
-Tested up to: 6.2
+Tested up to: 6.3
 Requires PHP: 8.0
 Stable tag: 1.2.7
 License: GPLv2 or later
