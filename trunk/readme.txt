@@ -4,7 +4,7 @@ Tags: localize, localize.js, localizejs, translate, translations, localise, loca
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 8.0
-Stable tag: 1.2.8
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,12 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.3.0 = 
+* Adds three new options for configuring your Localize installation.
+1. allowInlineBreakTags
+2. autoApprove
+3. retranslateOnNewPhrases
+
 = 1.2.8 =
 * Block debug content from being ingested as phrases.
 

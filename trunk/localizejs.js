@@ -1,6 +1,6 @@
  !function(a){if(!a.Localize){a.Localize={};for(var e=["translate","untranslate","phrase","initialize","translatePage","setLanguage","getLanguage","detectLanguage","getAvailableLanguages","untranslatePage","bootstrap","prefetch","on","off"],t=0;t<e.length;t++)a.Localize[e[t]]=function(){}}}(window);
  /**
-  * Localize Plugin v. 1.2.8
+  * Localize Plugin v. 1.3.0
   */
  Localize.on('setLanguage', function(data, event) {
     if (localStorage.getItem('loadedLang') !== data.to) {
@@ -208,11 +208,28 @@ if (PROJECT_KEY) {
         blockedIds: ['wpadminbar'],
         blockedClasses: ['xdebug-error'],
     }
+    if (ALLOW_INLINE_BREAK_TAGS) {
+       params.allowInlineBreakTags = true;
+    }
+    if (AUTO_APPROVE) {
+       params.autoApprove = true;
+    }
+    if (RETRANSLATE_ON_NEW_PHRASES) {
+       params.retranslateOnNewPhrases = true;
+    }
     try {
         if (OVERRIDE_LANG) {
             params.targetLanguage = OVERRIDE_LANG;
         }
-
+    if (ALLOW_INLINE_BREAK_TAGS) {
+       params.allowInlineBreakTags = true;
+    }
+    if (AUTO_APPROVE) {
+       params.autoApprove = true;
+    }
+    if (RETRANSLATE_ON_NEW_PHRASES) {
+       params.retranslateOnNewPhrases = true;
+    }
     } catch (err) {}
 
     Localize.initialize(params);

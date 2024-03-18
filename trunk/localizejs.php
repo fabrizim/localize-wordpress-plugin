@@ -4,7 +4,7 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Localize
- * Version: 1.2.7
+ * Version: 1.3.0
  * Author URI: https://localizejs.com
  */
 
@@ -35,6 +35,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 // imports
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-admin.php');
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-api.php');
+require(plugin_dir_path(__FILE__) . 'includes/class-localize-content.php');
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-main.php');
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-settings.php');
 
@@ -77,8 +78,10 @@ function add_localizejs_script() {
 
     wp_localize_script( 'localizeFallback', 'PROJECT_KEY', $project_key);
     wp_localize_script( 'localizeFallback', 'URL_OPTIONS', $localizejs_settings_url_options);
+    wp_localize_script( 'localizeFallback', 'ALLOW_INLINE_BREAK_TAGS', get_option('localizejs_settings_allow_inline_break_tags'));
+    wp_localize_script( 'localizeFallback', 'AUTO_APPROVE', get_option('localizejs_settings_auto_approve'));
+    wp_localize_script( 'localizeFallback', 'RETRANSLATE_ON_NEW_PHRASES', get_option('localizejs_settings_retranslate_on_new_phrases'));
 
-    
     if ($localizejs_settings_url_options > 0 && $localizejs_settings_url_options <= 2) {
         init_languages();
 
@@ -102,6 +105,8 @@ function add_localizejs_script() {
         wp_localize_script( 'localizeFallback', 'AVAILABLE_LANGUAGES', []);
         wp_localize_script( 'localizeFallback', 'SOURCE_LANGUAGE', NULL);
     }
+			
+
 
 }
 
@@ -109,6 +114,9 @@ function add_localizejs_script() {
 function localize_plugin_settings() {
     register_setting( 'localize-settings-group', 'project_key' ,'localize_settings_validate');
     register_setting( 'localize-settings-group', 'localizejs_settings_url_options');
+    register_setting( 'localize-settings-group', 'localizejs_settings_auto_approve', ['type' => 'boolean']);
+    register_setting( 'localize-settings-group', 'localizejs_settings_allow_inline_break_tags', ['type' => 'boolean']);
+    register_setting( 'localize-settings-group', 'localizejs_settings_retranslate_on_new_phrases', ['type' => 'boolean']);
 }
 
 function init_languages(){
