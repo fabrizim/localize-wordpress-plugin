@@ -4,7 +4,7 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Localize
- * Version: 1.3.0
+ * Version: 1.3.2
  * Author URI: https://localizejs.com
  */
 
@@ -35,7 +35,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 // imports
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-admin.php');
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-api.php');
-require(plugin_dir_path(__FILE__) . 'includes/class-localize-content.php');
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-main.php');
 require(plugin_dir_path(__FILE__) . 'includes/class-localize-settings.php');
 
