@@ -8,7 +8,7 @@
  * Author URI: https://localizejs.com
  */
 
-/*  Copyright 2022 Localize (support@localizejs.com)
+/*  Copyright 2024 Localize (support@localizejs.com)
 
         Original version: 2015 by Jonathan Wu
 
