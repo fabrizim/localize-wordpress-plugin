@@ -2,9 +2,9 @@
 Contributors: dereklocalize, kgblocalize, jonathanpeterwu
 Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
 Requires at least: 5.0
-Tested up to: 6.3
+Tested up to: 6.7.1
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,7 +52,7 @@ The manual installation method involves downloading the plugin and uploading it 
 
 == Help Documentation ==
 
-Our most up to date documentation can be found [here](https://help.localizejs.com/).
+Our most up to date documentation can be found [here](https://help.localizejs.com/docs/wordpress).
 
 Note that there are more settings that you can change in your Localize Project, on the [Project Settings page](https://app.localizejs.com/settings/project/profile).
 
@@ -74,6 +74,14 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.3.2 =
+* Tested to WordPress 6.7.1
+* Banner updates
+* Documentation updates
+
+= 1.3.1 =
+* Fix fatal error on upgrade and install.
+
 = 1.3.0 = 
 * Adds three new options for configuring your Localize installation.
 1. allowInlineBreakTags
