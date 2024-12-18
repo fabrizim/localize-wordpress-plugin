@@ -4,7 +4,7 @@ Tags: localize, localize.js, localizejs, translate, translations, localise, loca
 Requires at least: 5.0
 Tested up to: 6.7.1
 Requires PHP: 8.0
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,9 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.3.3 =
+* Syntactical fixes to satisfy Javascript validation.
+
 = 1.3.2 =
 * Tested to WordPress 6.7.1
 * Banner updates
