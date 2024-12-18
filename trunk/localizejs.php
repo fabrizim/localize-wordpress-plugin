@@ -4,7 +4,7 @@
  * Plugin URI: http://wordpress.org/plugins/localizejs/
  * Description: Easily integrate Localize into your WordPress site.
  * Author: Localize
- * Version: 1.3.2
+ * Version: 1.3.3
  * Author URI: https://localizejs.com
  */
 
