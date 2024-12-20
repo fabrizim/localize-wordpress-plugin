@@ -1,6 +1,6 @@
 === Localize - Website Translation Integration ===
-Contributors: dereklocalize, kgblocalize, jonathanpeterwu
-Tags: localize, localize.js, localizejs, translate, translations, localise, localization, localisation, l10n, i18n, language, switcher
+Contributors: dereklocalize, kgblocalize, nungster, jonathanpeterwu
+Tags: localize, language, localizejs, translate, translations
 Requires at least: 5.0
 Tested up to: 6.7.1
 Requires PHP: 8.0
