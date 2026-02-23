@@ -2,9 +2,9 @@
 Contributors: dereklocalize, kgblocalize, nungster, jonathanpeterwu
 Tags: localize, language, localizejs, translate, translations
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.3.4
+Stable tag: 1.3.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ Translate your WordPress site into multiple languages in minutes.
 3) Find the "Localize" plugin settings on the bottom left of your WordPress admin dashboard
 4) Add your Project Key and save
 5) Optionally select your SEO preference
+6) Optionally set installation options
 
 == Description ==
 Translate your WordPress site into multiple languages in minutes.
@@ -74,6 +75,10 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.3.5 =
+* Tested to WordPress 6.9
+* Documentation updates
+
 = 1.3.4 =
 * Tested to WordPress 6.8
 * Documentation updates
