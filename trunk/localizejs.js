@@ -159,8 +159,10 @@ function addLanguageToLinks() {
                                //   so, we go ahead and remove the language if it exists.
                                const lang = findLanguageInPath(url.pathname);
                                if (lang) {
+                                   link.setAttribute('data-localize-original-url', link.href );
                                    url.pathname = removeLanguageFromPath(url.pathname);
                                    link.href = url.href;
+                                   
                                }
                                return;
                            }
@@ -171,6 +173,7 @@ function addLanguageToLinks() {
                            const docUrl = new URL(document.URL);
                            const docLang = findLanguageInPath(docUrl.pathname);
                            if (docLang) {
+                               link.setAttribute('data-localize-original-url', link.href );
                                url.pathname = `/${docLang}${url.pathname}`;
                                link.href = url.href;
                            }
