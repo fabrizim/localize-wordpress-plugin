@@ -147,7 +147,7 @@ function addLanguageToLinks() {
    const EXCLUDED_PATHS = ['wp-content', 'wp-admin'];
    // only use if subdirectories seo is set and plain permalinks aren't set, i.e. /es/my-page/ and not ?p=4&lang=es
    if (URL_OPTIONS == '1' && localize_conf.permalink_plain != '1') {
-       const links = document.querySelectorAll('a');
+       const links = document.querySelectorAll('a:not([data-localize-ignore])');
        links.forEach((link) => {
            if (link.href) {
                let url = new URL(link.href);
