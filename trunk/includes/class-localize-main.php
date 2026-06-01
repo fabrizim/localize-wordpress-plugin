@@ -16,7 +16,7 @@ if ( !class_exists('Localize_Main')) {
             if ($this->localize_Settings->get_permalink_plain_set()) {
                 return $_GET['lang'] ?? null;
             }
-            return $this->findLanguageInUrl(get_permalink());
+            return $this->findLanguageInUrl($this->getCurrentUrl());
         }
 
         public function addLanguageToLinks($html, $args) {
@@ -97,6 +97,11 @@ if ( !class_exists('Localize_Main')) {
 
             return $queryArray['lang'] ?? null;
 
+        }
+
+        private function getCurrentUrl() {
+            $scheme = is_ssl() ? 'https' : 'http';
+            return $scheme . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
         }
     }
 }
