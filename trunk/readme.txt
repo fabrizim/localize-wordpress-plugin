@@ -1,10 +1,10 @@
 === Localize - Website Translation Integration ===
-Contributors: dereklocalize, kgblocalize, nungster, jonathanpeterwu
+Contributors: dereklocalize, kgblocalize, nungster, jonathanpeterwu, jorislocalize
 Tags: localize, language, localizejs, translate, translations
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 8.0
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,10 @@ Any updates made to the library itself will be automatically reflected in the pl
 ![Localize Dashboard](https://global.localizecdn.com/uploads/1570719230926.png)
 
 == Changelog ==
+= 1.3.6 =
+* Fix language detection on archive and other non-singular pages (no longer relies on get_permalink).
+* Add `data-localize-ignore` attribute to opt out of automatic link language rewriting. Original href is preserved on `data-localize-original-url`.
+
 = 1.3.5 =
 * Tested to WordPress 6.9
 * Documentation updates
